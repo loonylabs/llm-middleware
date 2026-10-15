@@ -94,17 +94,34 @@ export function detectGemini3SubVersion(model: string): string | undefined {
 }
 
 /**
+ * Flash models from 3.7 on reject MINIMAL with an API validation error
+ * (Google's 3.7 Flash and 3.8 Flash model pages, checked 2026-10-15).
+ * Flash-Lite is excluded: 3.5 Flash-Lite documents MINIMAL as its default.
+ */
+function flashRejectsMinimal(model: string): boolean {
+  const lower = model.toLowerCase();
+  if (!lower.includes('flash') || lower.includes('flash-lite')) return false;
+  const subVersion = detectGemini3SubVersion(lower);
+  if (!subVersion) return false;
+  const minor = Number(subVersion.split('.')[1] ?? '0');
+  return minor >= 7;
+}
+
+/**
  * Clamps a thinkingLevel to the levels actually supported by the given model.
  *
  * Supported levels per model:
- * - Gemini 3 Flash:   MINIMAL, LOW, MEDIUM, HIGH (all)
- * - Gemini 3.0 Pro:   LOW, HIGH only
- * - Gemini 3.1+ Pro:  LOW, MEDIUM, HIGH (no MINIMAL)
+ * - Gemini 3 – 3.6 Flash, all Flash-Lite: MINIMAL, LOW, MEDIUM, HIGH (all)
+ * - Gemini 3.7+ Flash: LOW, MEDIUM, HIGH (no MINIMAL)
+ * - Gemini 3.0 Pro:    LOW, HIGH only
+ * - Gemini 3.1+ Pro:   LOW, MEDIUM, HIGH (no MINIMAL)
  *
  * @returns The clamped level (may be identical to input if already supported)
  */
 export function clampThinkingLevelForModel(level: GeminiThinkingLevel, model: string): GeminiThinkingLevel {
-  if (!isGeminiPro(model)) return level; // Flash models: all levels supported
+  if (!isGeminiPro(model)) {
+    return level === 'MINIMAL' && flashRejectsMinimal(model) ? 'LOW' : level;
+  }
 
   // All Pro models: MINIMAL is never supported → fall back to LOW
   if (level === 'MINIMAL') return 'LOW';

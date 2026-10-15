@@ -224,6 +224,32 @@ describe('ThinkingLevel Clamping for Model Constraints', () => {
       });
     });
 
+    // Gemini 3.7+ Flash — LOW, MEDIUM, HIGH (MINIMAL is an API validation error,
+    // per Google's 3.7 Flash and 3.8 Flash model pages, checked 2026-10-15)
+    describe('Gemini 3.7+ Flash (no MINIMAL)', () => {
+      const flash37PlusModels = ['gemini-3.7-flash', 'gemini-3.8-flash', 'GEMINI-3.8-FLASH'];
+
+      it.each(flash37PlusModels)('should clamp MINIMAL to LOW for %s', (model) => {
+        expect(clampThinkingLevelForModel('MINIMAL', model)).toBe('LOW');
+      });
+
+      it.each(flash37PlusModels)('should pass through LOW, MEDIUM, HIGH for %s', (model) => {
+        expect(clampThinkingLevelForModel('LOW', model)).toBe('LOW');
+        expect(clampThinkingLevelForModel('MEDIUM', model)).toBe('MEDIUM');
+        expect(clampThinkingLevelForModel('HIGH', model)).toBe('HIGH');
+      });
+    });
+
+    // Flash models before 3.7 and Flash-Lite keep MINIMAL (3.5 Flash-Lite
+    // documents MINIMAL as its default; 3.1 Flash-Lite runs on it in production)
+    describe('Flash before 3.7 and Flash-Lite (MINIMAL kept)', () => {
+      const minimalModels = ['gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-3.5-flash-lite'];
+
+      it.each(minimalModels)('should pass through MINIMAL for %s', (model) => {
+        expect(clampThinkingLevelForModel('MINIMAL', model)).toBe('MINIMAL');
+      });
+    });
+
     // Gemini 3.0 Pro — only LOW, HIGH
     describe('Gemini 3.0 Pro (only LOW, HIGH)', () => {
       const proModels = ['gemini-3-pro-preview', 'gemini-3-pro'];
@@ -288,6 +314,17 @@ describe('ThinkingLevel Clamping for Model Constraints', () => {
         clampThinkingLevelForModel(mapReasoningEffortToThinkingLevel(effort), model);
 
       expect(map('none')).toBe('MINIMAL');
+      expect(map('low')).toBe('LOW');
+      expect(map('medium')).toBe('MEDIUM');
+      expect(map('high')).toBe('HIGH');
+    });
+
+    it('should produce correct levels for Gemini 3.8 Flash', () => {
+      const model = 'gemini-3.8-flash';
+      const map = (effort: ReasoningEffort) =>
+        clampThinkingLevelForModel(mapReasoningEffortToThinkingLevel(effort), model);
+
+      expect(map('none')).toBe('LOW');    // MINIMAL → LOW
       expect(map('low')).toBe('LOW');
       expect(map('medium')).toBe('MEDIUM');
       expect(map('high')).toBe('HIGH');

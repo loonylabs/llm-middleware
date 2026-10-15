@@ -1,3 +1,23 @@
+## [2.32.1] - 2026-10-15
+
+### fix(gemini): Gemini 3.7+ Flash rejects thinking level MINIMAL
+
+`reasoningEffort: 'none'` maps to `thinkingLevel: MINIMAL`, and
+`clampThinkingLevelForModel()` passed every level through for Flash models.
+Google's model pages for **3.7 Flash** and **3.8 Flash** (checked 2026-10-15)
+state that MINIMAL "will return an API validation error"; supported values are
+LOW, MEDIUM (default) and HIGH. A request with `reasoningEffort: 'none'` against
+`gemini-3.8-flash` therefore failed instead of running.
+
+#### What Changed
+
+- `clampThinkingLevelForModel()` now clamps MINIMAL → LOW for Flash models from
+  3.7 on (detected via `detectGemini3SubVersion`). Flash-Lite is excluded —
+  3.5 Flash-Lite documents MINIMAL as its default — as are Flash models before
+  3.7, which keep MINIMAL unchanged.
+- Tests: 3.7/3.8 Flash clamp, 3.5 Flash and Flash-Lite pass-through, full
+  `reasoningEffort → thinkingLevel` chain for 3.8 Flash.
+
 ## [2.32.0] - 2026-08-06
 
 ### feat(llm): MiniMax provider for the direct API — with the thinking it cannot switch off
