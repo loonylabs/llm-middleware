@@ -286,6 +286,6 @@ If you get "model not found" errors (Ollama example):
 
 ## Getting Help
 
-- [Issues](https://github.com/loonylabs-dev/llm-middleware/issues) - Report bugs or request features
-- [Discussions](https://github.com/loonylabs-dev/llm-middleware/discussions) - Ask questions
+- [Issues](https://github.com/loonylabs/llm-middleware/issues) - Report bugs or request features
+- [Discussions](https://github.com/loonylabs/llm-middleware/discussions) - Ask questions
 - [Contributing](../CONTRIBUTING.md) - Contribute to the project

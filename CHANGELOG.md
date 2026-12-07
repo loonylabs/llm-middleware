@@ -1,3 +1,10 @@
+## [2.32.2] - 2026-12-07
+
+### Fixed
+
+- Repository, issue and homepage links (package.json, README) now point to `github.com/loonylabs/…`. The old
+  `loonylabs-dev` account name was renamed; its URLs only kept working through GitHub's rename redirect.
+
 ## [2.32.1] - 2026-10-15
 
 ### fix(gemini): Gemini 3.7+ Flash rejects thinking level MINIMAL
@@ -3052,7 +3059,7 @@ const detailed = await ResponseProcessorService.processResponseDetailed(response
 
 ## Links
 
-- [GitHub Repository](https://github.com/loonylabs-dev/llm-middleware)
-- [Documentation](https://github.com/loonylabs-dev/llm-middleware/docs)
-- [Issues](https://github.com/loonylabs-dev/llm-middleware/issues)
-- [Discussions](https://github.com/loonylabs-dev/llm-middleware/discussions)
+- [GitHub Repository](https://github.com/loonylabs/llm-middleware)
+- [Documentation](https://github.com/loonylabs/llm-middleware/docs)
+- [Issues](https://github.com/loonylabs/llm-middleware/issues)
+- [Discussions](https://github.com/loonylabs/llm-middleware/discussions)

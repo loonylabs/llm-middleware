@@ -1,6 +1,6 @@
 {
   "name": "@loonylabs/llm-middleware",
-  "version": "2.32.1",
+  "version": "2.32.2",
   "description": "Complete middleware infrastructure for LLM-based backends with multi-provider support (Ollama, Anthropic, Google Gemini & Vertex AI, Requesty, AWS Bedrock, Azure OpenAI / Foundry, Inceptron)",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -68,16 +68,16 @@
     "streaming",
     "response-processing"
   ],
-  "author": "loonylabs-dev",
+  "author": "loonylabs",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/loonylabs-dev/llm-middleware.git"
+    "url": "https://github.com/loonylabs/llm-middleware.git"
   },
   "bugs": {
-    "url": "https://github.com/loonylabs-dev/llm-middleware/issues"
+    "url": "https://github.com/loonylabs/llm-middleware/issues"
   },
-  "homepage": "https://github.com/loonylabs-dev/llm-middleware#readme",
+  "homepage": "https://github.com/loonylabs/llm-middleware#readme",
   "dependencies": {
     "axios": "^1.7.9",
     "cors": "^2.8.5",

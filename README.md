@@ -10,7 +10,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7+-blue.svg?style=for-the-badge&logo=typescript&logoColor=white)](#-features)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](#-prerequisites)
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge&logo=opensource&logoColor=white)](#-license)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/loonylabs-dev/llm-middleware)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/loonylabs/llm-middleware)
 
 </div>
 
@@ -84,13 +84,13 @@ npm install @loonylabs/llm-middleware
 Or install directly from GitHub:
 
 ```bash
-npm install github:loonylabs-dev/llm-middleware
+npm install github:loonylabs/llm-middleware
 ```
 
 Or using a specific version/tag:
 
 ```bash
-npm install github:loonylabs-dev/llm-middleware#v1.3.0
+npm install github:loonylabs/llm-middleware#v1.3.0
 ```
 
 ### Basic Usage
@@ -509,7 +509,7 @@ Run the included examples:
 
 ```bash
 # Clone the repository
-git clone https://github.com/loonylabs-dev/llm-middleware.git
+git clone https://github.com/loonylabs/llm-middleware.git
 cd llm-middleware
 
 # Install dependencies
@@ -911,8 +911,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🔗 Links
 
-- [📚 Documentation](https://github.com/loonylabs-dev/llm-middleware/docs)
-- [🐛 Issues](https://github.com/loonylabs-dev/llm-middleware/issues)
+- [📚 Documentation](https://github.com/loonylabs/llm-middleware/docs)
+- [🐛 Issues](https://github.com/loonylabs/llm-middleware/issues)
 - [📦 NPM Package](https://www.npmjs.com/package/llm-middleware)
 
 ---
@@ -921,7 +921,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Made with ❤️ for the AI community**
 
-[![GitHub stars](https://img.shields.io/github/stars/loonylabs-dev/llm-middleware?style=social)](https://github.com/loonylabs-dev/llm-middleware/stargazers)
-[![Follow on GitHub](https://img.shields.io/github/followers/loonylabs-dev?style=social&label=Follow)](https://github.com/loonylabs-dev)
+[![GitHub stars](https://img.shields.io/github/stars/loonylabs/llm-middleware?style=social)](https://github.com/loonylabs/llm-middleware/stargazers)
+[![Follow on GitHub](https://img.shields.io/github/followers/loonylabs?style=social&label=Follow)](https://github.com/loonylabs)
 
 </div>

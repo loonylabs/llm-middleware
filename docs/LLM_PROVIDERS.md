@@ -780,6 +780,6 @@ Want to add a provider? See our [Contributing Guide](../CONTRIBUTING.md) and sub
 
 ## Support
 
-- **Issues**: [GitHub Issues](https://github.com/loonylabs-dev/llm-middleware/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/loonylabs-dev/llm-middleware/discussions)
+- **Issues**: [GitHub Issues](https://github.com/loonylabs/llm-middleware/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/loonylabs/llm-middleware/discussions)
 - **Documentation**: [README.md](../README.md)
